@@ -7,19 +7,30 @@ const GameDetails = () => {
 
     if (!game) {
         return (
-            <main>
-                <Link to='/'>Back</Link>
-                <p>Game not found</p>
+            <main className='mx-auto max-w-3xl p-4 '>
+                <Link to='/' className='font-semibold text-orange-500 hover:text-orange-600'>Back</Link>
+                <p className='mt-4 rounded-lg border border-gray-200 bg-white p-6 text-gray-700'>Game not found</p>
             </main>
         )
     }
 
   return (
-    <main>
-        <Link>Back</Link>
+    <main className='mx-auto max-w-3xl p-4'>
+        <Link to={'/'} className='font-semibold text-orange-500 hover:text-orange-600'>Back</Link>
 
-        <div>
-            
+        <div className='mt-4 rounded-lg bg-white border border-gray-200 overflow-hidden'>
+            {/* add a fallback placeholder image for game card */}
+            <img src={game.image} alt={game.name} className='w-full'/>
+            <div className='p-6'>
+               <h1 className='font-bold text-2xl text-gray-900'>{game.name}</h1> 
+               <p className='text-gray-600'>{game.genre}</p>
+               <p className='text-gray-700'>{game.description}</p>
+               <a 
+                    className='bg-orange-500 hover:bg-orange-600 mt-6 inline-block rounded-lg text-white px-4 py-2' 
+                    href={game.website}
+                    target='_blank'
+                >Visit website</a>
+            </div>
         </div>
     </main>
   )
