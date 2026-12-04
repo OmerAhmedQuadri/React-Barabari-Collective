@@ -3,7 +3,7 @@ const games = [
     id: 1,
     name: 'Counter-Strike 2',
     genre: 'Shooter',
-    image: 'https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg',
+    image: 'https://cdn.cloudflare.steamstatic.com/steam/app/730/header.jpg',
     description: 'A team shooter where two teams of five take turns to attack and defend. Each round is short, and money from one round buys weapons for the next.',
     website: 'https://www.counter-strike.net',
   },

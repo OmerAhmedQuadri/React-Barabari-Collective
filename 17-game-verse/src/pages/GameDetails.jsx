@@ -20,7 +20,7 @@ const GameDetails = () => {
 
         <div className='mt-4 rounded-lg bg-white border border-gray-200 overflow-hidden'>
             {/* add a fallback placeholder image for game card */}
-            <img src={game.image} alt={game.name} className='w-full'/>
+            <img src={game.image} alt={game.name} className='w-full'  onError={e => {e.target.onError = null; e.target.src = '/fallback-image.jpg'} }/>
             <div className='p-6'>
                <h1 className='font-bold text-2xl text-gray-900'>{game.name}</h1> 
                <p className='text-gray-600'>{game.genre}</p>

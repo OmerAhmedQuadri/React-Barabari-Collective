@@ -1,11 +1,12 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import '/fallback-image.jpg'
 
 const GameCard = ({ game, toggleFavorites, isFavorite }) => {
   return (
     <div className='rounded-lg border border-gray-100 bg-white overflow-hidden'>
       {/* implement fallback image as assignment, dont use || operator as it will fail */}
-        <img src={game.image} alt={game.name} className='w-full' />
+        <img src={game.image} alt={game.name} className='w-full' onError={e => {e.target.onError = null; e.target.src = '/fallback-image.jpg'} }/>
         <div className='p-6'>
             <h2 className='font-bold text-black'>{game.name}</h2>
             <p className='text-sm text-gray-500'>{game.genre}</p>
