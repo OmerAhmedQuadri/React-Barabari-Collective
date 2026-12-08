@@ -2,15 +2,17 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import GameCard from '../components/GameCard'
 import games from '../data/games.js'
+import useLocalStorage from '../hooks/useLocalStorage.js'
 
 const Favorites = () => {
-  const [favorites, setFavorites] = useState( () => JSON.parse(localStorage.getItem('favorites')) || [])
+  // const [favorites, setFavorites] = useState( () => JSON.parse(localStorage.getItem('favorites')) || [])
+  const [favorites, setFavorites] = useLocalStorage('favorites', [])
 
   const favoriteGames = games.filter(game => favorites.includes(game.id))
 
-  useEffect(() => {
-    localStorage.setItem('favorites', JSON.stringify(favorites))
-  }, [favorites])
+  // useEffect(() => {
+  //   localStorage.setItem('favorites', JSON.stringify(favorites))
+  // }, [favorites])
 
   const removeFavorites = (id) => {
     setFavorites(favorites.filter(favId => favId != id))

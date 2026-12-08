@@ -1,16 +1,19 @@
 import { useState, useEffect } from 'react'
 import GameCard from '../components/GameCard'
 import games from '../data/games.js'
+import useLocalStorage from '../hooks/useLocalStorage.js'
 
 
 const Home = () => {
 
   const [search, setSearch] = useState('')
-  const [favorites, setFavorites] = useState( () => JSON.parse(localStorage.getItem('favorites')) || [])
+  // const [favorites, setFavorites] = useState(() => JSON.parse(localStorage.getItem('favorites')) || [])
+  const [favorites, setFavorites] = useLocalStorage('favorites', [])
 
-  useEffect(() => {
-    localStorage.setItem('favorites', JSON.stringify(favorites))
-  }, [favorites])
+  // // we dont need to use this anymore, since we are using useLocalStorage() hook, it will automatically update the values in local storage
+  // useEffect(() => {
+  //   localStorage.setItem('favorites', JSON.stringify(favorites))
+  // }, [favorites])
   
 
   const filteredGames = games.filter(game => game.name.toLowerCase().includes(search.toLowerCase()))

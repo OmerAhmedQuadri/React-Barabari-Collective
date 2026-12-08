@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import useLocalStorage from '../hooks/useLocalStorage'
 
 const genres = ['Action', 'Party', 'Puzzle', 'Simulation', 'Shooting', 'Sports']
 
@@ -9,13 +10,14 @@ const Profile = () => {
     favoriteGenre: '',
     bio: '',
   }
-  const [profile, setprofile] = useState(() => JSON.parse(localStorage.getItem('profile')))
+  // const [profile, setprofile] = useState(() => JSON.parse(localStorage.getItem('profile')))
+  const [profile, setprofile] = useLocalStorage('profile', null)
   const [formData, setformData] = useState(profile || emptyFormData)
 
 
-  useEffect(() => {
-    localStorage.setItem('profile', JSON.stringify(profile))
-  }, [profile])
+  // useEffect(() => {
+  //   localStorage.setItem('profile', JSON.stringify(profile))
+  // }, [profile])
 
   const onChangeHandler = (e) => {
     setformData({ ...formData, [e.target.name]: e.target.value })
@@ -47,7 +49,7 @@ const Profile = () => {
 
         <label className='block font-semibold text-gray-700'>
           Favourite genre
-          <select name="favoriteGenre" id="" required value={formData.genre} onChange={onChangeHandler}
+          <select name="favoriteGenre" id="" required value={formData.favoriteGenre} onChange={onChangeHandler}
             className='rounded-lg w-full border border-gray-200 px-3 py-2 focus:border-orange-500 focus:outline-none font-normal'
           >
             <option value="">Choose a genre</option>
