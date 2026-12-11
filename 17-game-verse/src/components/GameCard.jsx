@@ -1,8 +1,12 @@
-import React from 'react'
+import { useContext } from 'react'
 import { Link } from 'react-router-dom'
 import '/fallback-image.jpg'
+import { FavoritesContext } from '../context/FavoritesContext'
 
-const GameCard = ({ game, toggleFavorites, isFavorite }) => {
+const GameCard = ({ game }) => {
+  const { favorites, toggleFavorites } = useContext(FavoritesContext)
+  const isFavorite = favorites.includes(game.id)
+
   return (
     <div className='rounded-lg border border-gray-100 bg-white overflow-hidden'>
       {/* implement fallback image as assignment, dont use || operator as it will fail */}

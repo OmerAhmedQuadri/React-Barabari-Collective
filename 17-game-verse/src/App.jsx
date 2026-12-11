@@ -5,6 +5,7 @@ import Favorites from "./pages/Favorites"
 import Profile from "./pages/Profile"
 import GameDetails from "./pages/GameDetails"
 import NotFound from "./pages/NotFound"
+import FavouritesProvider from "./context/FavouritesProvider"
 
 const router = createBrowserRouter([
   {
@@ -23,7 +24,9 @@ const router = createBrowserRouter([
 
 const App = () => {
   return (
-    <RouterProvider router={router}/>
+    <FavouritesProvider>  
+      <RouterProvider router={router}/>
+    </FavouritesProvider>
   )
 }
 

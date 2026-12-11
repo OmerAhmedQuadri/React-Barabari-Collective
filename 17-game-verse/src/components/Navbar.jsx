@@ -1,6 +1,7 @@
-import React from 'react'
+import { useContext } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import useLocalStorage from '../hooks/useLocalStorage'
+// import useLocalStorage from '../hooks/useLocalStorage'
+import { FavoritesContext } from '../context/FavoritesContext'
 
 
 const navClasses = ({ isActive }) => {
@@ -11,7 +12,8 @@ const navClasses = ({ isActive }) => {
 }
 
 const Navbar = () => {
-  const [favorites, setFavorites] = useLocalStorage('favorites', [])
+//   const [favorites, setFavorites] = useLocalStorage('favorites', [])
+    const { favorites } = useContext(FavoritesContext)
   return (
     <nav className='border-b border-gray-200 bg-white'>
         <div className='mx-auto flex max-w-6xl items-center justify-between gap-4 p-4'>
