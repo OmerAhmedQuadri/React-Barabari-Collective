@@ -1,0 +1,27 @@
+[
+    {
+        "name": "Omer",
+        "age": 17,
+        "city": "hyd"
+    },
+    {
+        "name": "rahul",
+        "age": 12,
+        "city": "chennai"
+    },
+    {
+        "name": "Kriti",
+        "age": 21,
+        "city": "Kashmir"
+    },
+    {
+        "name": "Bhaskar",
+        "age": 24,
+        "city": "Hyd"
+    },
+    {
+        "name": "gayathri",
+        "age": 21,
+        "city": "hyd"
+    }
+]
