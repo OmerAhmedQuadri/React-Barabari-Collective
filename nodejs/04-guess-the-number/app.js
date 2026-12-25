@@ -1,5 +1,6 @@
 import readline from 'readline-sync'
 import chalk from 'chalk'
+import { readScoreboard, updateScoreboard } from './scoreboard.js'
 
 function validateGuess(num) {
     if ( num >=1 && num<=100 ){
@@ -17,6 +18,7 @@ async function app () {
     console.log(`\nHi ${name}, lets start the game!\n`)
 
     const originalNumber = Math.floor(Math.random()*100+1)
+    console.log(originalNumber)
 
 
     const attemptsAllowed = 10
@@ -49,11 +51,17 @@ async function app () {
 
     if(guess == originalNumber) {
         console.log(chalk.greenBright(`\nCongratulations ${name}, you win!\n`))
+        await updateScoreboard({
+            name,
+            score: attemptsAllowed-attemptsCount+1
+        })
     } else {
         console.log(chalk.redBright(`\nSorry, you lost the game`))
         console.log(`Original number is ${originalNumber}\n`)
     }
 
+    console.log('---Score Board---')
+    console.log(await readScoreboard())
     const restartGame = readline.question('Do you want to restart the game (y/n): ')
     if(restartGame.toLocaleLowerCase() == 'y' || restartGame.toLocaleLowerCase() == 'yes') {
         app()
