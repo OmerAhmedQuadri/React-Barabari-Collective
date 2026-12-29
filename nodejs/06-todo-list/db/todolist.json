@@ -8,7 +8,25 @@
     {
         "id": 1798213271008,
         "title": "learn linux cli",
-        "deadline": "next month",
+        "deadline": "2027-01-02",
+        "completed": false
+    },
+    {
+        "id": 1798558018255,
+        "title": "learn date algos",
+        "deadline": "2026-12-30",
+        "completed": false
+    },
+    {
+        "id": 1798558134083,
+        "title": "learn date validation",
+        "deadline": "2027-01-01",
+        "completed": false
+    },
+    {
+        "id": 1798558829490,
+        "title": "learn date methods",
+        "deadline": "2026-12-29",
         "completed": false
     }
 ]

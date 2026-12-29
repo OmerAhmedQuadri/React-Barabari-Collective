@@ -12,12 +12,46 @@ export async function getAllTasks() {
     return tasks
 }
 
+function isValidDate(dateString) {
+    const date = new Date(dateString)
+
+    if(isNaN(date.getTime())){
+        console.log(chalk.redBright('\nDate is invalid'))
+        return false
+    }
+
+    const today = new Date()
+    /**
+     * another way to make sure today is not considered as past is set hour to 0000 for given date and 'today'
+     * today.setHours(0, 0, 0, 0)
+     * date.setHours(0, 0, 0, 0)
+     * if you do this you can remove the nested if statemnt from below 
+     * i.e :- if (date.getFullYear() == today.getFullYear() && date.getMonth() == today.getMonth() && date.getDate() == today.getDate())
+     */
+
+    if (date.getTime() < today.getTime()){
+        // special condition to validate if the date entered is todays date (in cases where we are not recording exact time today can be considered as past by default)
+        if(date.getFullYear() == today.getFullYear() && date.getMonth() == today.getMonth() && date.getDate() == today.getDate()){
+            return true
+        }
+
+        console.log(chalk.redBright('\nPlease enter a deadline from future'))
+        return false
+    }
+
+    return true
+}
+
 export async function addTask() {
     const newTask = {
         id: Date.now(),
         title: readline.question('Please enter the task: '),
-        deadline: readline.question('Please enter the deadline: '),
+        deadline: readline.question('Please enter the deadline(YYYY-MM-DD): '),
         completed: false
+    }
+
+    if (!(isValidDate(newTask.deadline))) {
+        return
     }
 
     const data = await fs.readFile(db, 'utf-8')
@@ -25,6 +59,7 @@ export async function addTask() {
     tasks.push(newTask)
     await fs.writeFile(db, JSON.stringify(tasks, null, 4))
     console.log(chalk.greenBright('Task added successfully!'))
+
 }
 
 export async function deleteTask() {
@@ -98,10 +133,13 @@ export async function updateTask() {
     }
     
     tasks[taskIndex].title = readline.question('Enter the task name: ')
-    tasks[taskIndex].deadline = readline.question('Enter the deadline: ')
-
+    tasks[taskIndex].deadline = readline.question('Please enter the deadline(YYYY-MM-DD): ')
+    
+    if (!(isValidDate(tasks[taskIndex].deadline))) {
+        return
+    }
 
     await fs.writeFile(db, JSON.stringify(tasks, null, 4))
 
-    console.log(chalk.green('Task updated successfully!'))   
+    console.log(chalk.green('Task updated successfully!'))
 }
